@@ -1,0 +1,64 @@
+<svg width="360" height="120" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">one9 tech logo</title>
+  <desc id="desc">Futuristic glowing logo for one9, suitable for a tech company.</desc>
+
+  <style>
+    :root {
+      --neon-blue:   #00F5FF;
+      --neon-purple: #7C3AED;
+      --text-color:  #0F172A;
+      --bg:          transparent; /* set to #0A0A0A for dark mode */
+    }
+    .wordmark { fill: var(--text-color); }
+  </style>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <defs>
+    <!-- gradient -->
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--neon-blue)"/>
+      <stop offset="1" stop-color="var(--neon-purple)"/>
+    </linearGradient>
+
+    <!-- neon glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Emblem -->
+  <g transform="translate(24,28)">
+    <!-- futuristic hexagon badge -->
+    <polygon points="36,0 72,18 72,54 36,72 0,54 0,18"
+             fill="url(#grad)" filter="url(#glow)"/>
+
+    <!-- stylized "9" -->
+    <path d="M36 20
+             a16 16 0 1 1 0 32
+             a16 16 0 1 1 0 -32
+             M48 48 L62 66"
+          fill="none"
+          stroke="white"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#glow)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(120,75)">
+    <text x="0" y="0"
+          font-family="Orbitron, Rajdhani, Inter, sans-serif"
+          font-weight="700"
+          font-size="48"
+          letter-spacing="3"
+          fill="url(#grad)"
+          filter="url(#glow)">one9</text>
+  </g>
+</svg>
